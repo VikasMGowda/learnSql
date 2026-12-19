@@ -50,6 +50,7 @@ select firstname,lastname,cgpa from Students where  AdmissionYear =2023   and st
 -- Q6. [Medium] Show the teachers who are Professors OR have more than 15 years of experience.
 --     Show FirstName, Designation and ExperienceYears.
 --     Table: Teachers
+select FirstName,Designation,ExperienceYears from Teachers where Designation = 'professors' or ExperienceYears >=15
 
 
 -- Q7. [Medium] Show the students who are from neither Bengaluru nor Mysuru. Show FirstName, LastName and City.
