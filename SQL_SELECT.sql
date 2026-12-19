@@ -162,12 +162,16 @@ select TeacherId, FirstName, concat('T-', TeacherId) as StaffCode  from Teachers
 --       Lakshmi Iyer joined on 2001-08-01
 --       Table: Teachers
 
-select FirstName+' '+LastName + 'Joined on'+ JoiningDate as JoiningInfo from Teachers
+select FirstName+' '+LastName + 'Joined on'+ CONVERT(VARCHAR(19), JoiningDate, 120) 
+as JoiningInfo ,
+CONVERT(VARCHAR(19), JoiningDate, 120) as Formateddate
+from Teachers
 
 --20 Make a one-line summary for every student in a column called Summary, like:
 --       Faizan Gupta - 2023 batch - CGPA 8.42
 --       (First-year students have no CGPA yet, so nothing will appear after the word CGPA for them.)
 --       Table: Students
 
-select FirstName+' '+LastName + '-'+AdmissionYear +'batch' + '-' +'cgpa' +CGPA as summary from Students
-
+SELECT
+    FirstName + ' ' + LastName+ ' - ' + CAST(AdmissionYear AS VARCHAR(4)) + ' batch - CGPA '
+    + ISNULL(CAST(CGPA AS VARCHAR(10)), '') AS Summary FROM Students

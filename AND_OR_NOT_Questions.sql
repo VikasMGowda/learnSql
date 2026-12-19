@@ -22,6 +22,8 @@ select* from Teachers
 --     Show FirstName, LastName and City.
 --     Table: Students
 
+select firstname,lastname,city from Students where city = 'bengaluru' 
+
 
 -- Q2. [Simple] Show the students from Kolkata or Delhi. Show FirstName, LastName and City.
 --     Table: Students
@@ -40,6 +42,8 @@ select* from Teachers
 --     and a CGPA of 7.5 or more. Show FirstName, LastName and CGPA.
 --     Table: Students
 
+select firstname,lastname,cgpa from Students where  AdmissionYear =2023   and status='active'and cgpa >= 7.5 and Backlogs = 0
+
 
 -- Q6. [Medium] Show the teachers who are Professors OR have more than 15 years of experience.
 --     Show FirstName, Designation and ExperienceYears.
@@ -48,6 +52,11 @@ select* from Teachers
 
 -- Q7. [Medium] Show the students who are from neither Bengaluru nor Mysuru. Show FirstName, LastName and City.
 --     Table: Students
+
+select firstname,lastname,city from Students where city NOT in('bengaluru', 'mysuru')
+
+
+select firstname,lastname,city from Students where city != 'bengaluru' and city != 'mysuru'
 
 
 -- Q8. [Complex] ECE (DeptId 3) and EEE (DeptId 4) want their students who have a CGPA below 6.5.
@@ -58,6 +67,10 @@ select* from Teachers
 -- Q9. [Complex] Mentors must call two groups of students: everyone who is Inactive, and Active students
 --     with 2 or more backlogs. Show FirstName, Status and Backlogs in one query.
 --     Table: Students
+
+select  firstname,status,backlogs from Students where status = 'inactive' or(status = 'active' and Backlogs >= 2)
+
+
 
 
 -- Q10. [Complex] Show the students who are NOT (from Karnataka AND admitted through CET).

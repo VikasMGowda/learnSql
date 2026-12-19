@@ -11,12 +11,16 @@ GO
 
 select * from Students
 
+select * from Departments
+
+select * from Teachers
 /* ---------------------------------------------------------------------
    CLASS QUESTIONS
    --------------------------------------------------------------------- */
 
 -- Q1. [Simple] Show all departments in alphabetical order of DeptName. Show DeptCode and DeptName.
 --     Table: Departments
+select deptcode,deptname from Departments order by DeptName
 
 
 -- Q2. [Simple] Show the teachers from the highest salary to the lowest. Show FirstName, Designation and Salary.
@@ -30,7 +34,7 @@ select * from Students
 
 -- Q4. [Simple] Show the teachers by JoiningDate, the earliest first. Show FirstName and JoiningDate.
 --     Table: Teachers
-
+select firstname,joiningdate from teachers order by JoiningDate
 
 -- Q5. [Medium] Show the students by department (DeptId), and inside each department by CGPA, highest first.
 --     Show DeptId, FirstName and CGPA.
@@ -49,6 +53,7 @@ select * from Students
 -- Q8. [Complex] Show each teacher's FirstName and yearly salary (Salary x 12) in a column called AnnualSalary,
 --     sorted by AnnualSalary, highest first. Use the alias in ORDER BY.
 --     Table: Teachers
+select firstname,salary*12 as annualsalary from teachers order by annualsalary desc
 
 
 -- Q9. [Complex] Sort all students by CGPA, lowest first. Why do the first-year students appear at the top?
