@@ -66,6 +66,7 @@ select firstname,lastname,city from Students where city != 'bengaluru' and city 
 --     Show FirstName, DeptId and CGPA. Run it with and without brackets. Why are the results different?
 --     Table: Students
 
+select FirstName,deptID,CGPA  from Students where (DeptId = 3 or DeptId =4) and CGPA <= 6.5 
 
 -- Q9. [Complex] Mentors must call two groups of students: everyone who is Inactive, and Active students
 --     with 2 or more backlogs. Show FirstName, Status and Backlogs in one query.
@@ -80,6 +81,8 @@ select  firstname,status,backlogs from Students where status = 'inactive' or(sta
 --      Write it once with NOT ( ... AND ... ), and once with OR and <>.
 --      Check that both queries return the same number of rows.
 --      Table: Students
+
+SELECT * FROM Students WHERE NOT (State = 'Karnataka' AND AdmissionType = 'CET')
 
 
 
