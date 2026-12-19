@@ -22,21 +22,23 @@ select* from Teachers
 --     Show FirstName, LastName and City.
 --     Table: Students
 
-select firstname,lastname,city from Students where city = 'bengaluru' 
+select firstname,lastname,city from Students where city = 'bengaluru' and gender ='F'
 
 
 -- Q2. [Simple] Show the students from Kolkata or Delhi. Show FirstName, LastName and City.
 --     Table: Students
+select Firstname,Lastname,city from Students where city = 'kolkata' or city = 'delhi'
 
 
 -- Q3. [Simple] Show the teachers who are not Assistant Professors. Use NOT.
 --     Show FirstName, LastName and Designation.
 --     Table: Teachers
+select Firstname,lastname ,designation from Teachers where Designation != 'Assistant Professors'
 
 
 -- Q4. [Simple] Show the first-year students (2026 batch) who are Active. Show FirstName, LastName and Status.
 --     Table: Students
-
+s
 
 -- Q5. [Medium] The placement cell wants final-year students (2023 batch) who are Active, have 0 backlogs
 --     and a CGPA of 7.5 or more. Show FirstName, LastName and CGPA.
