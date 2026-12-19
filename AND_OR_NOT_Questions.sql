@@ -38,7 +38,7 @@ select Firstname,lastname ,designation from Teachers where Designation != 'Assis
 
 -- Q4. [Simple] Show the first-year students (2026 batch) who are Active. Show FirstName, LastName and Status.
 --     Table: Students
-s
+select FirstName,LastName,Status as firstYear from Students where Status = 'Active' and AdmissionYear = 2026
 
 -- Q5. [Medium] The placement cell wants final-year students (2023 batch) who are Active, have 0 backlogs
 --     and a CGPA of 7.5 or more. Show FirstName, LastName and CGPA.
